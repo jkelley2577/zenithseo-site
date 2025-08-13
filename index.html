@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZenithSEO - AI Overview Optimization</title>
+  <meta name="description" content="Get found in AI search results. AI Overview optimization that actually works." />
+  <meta property="og:title" content="ZenithSEO - AI Overview Optimization" />
+  <meta property="og:description" content="Get found in AI search results. AI Overview optimization that actually works." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#667eea" />
+  <style>
+    :root{
+      --bg: #0b0b12;
+      --panel: #0f1020;
+      --muted: #9aa3b2;
+      --text: #e9ecf1;
+      --brandA: #667eea; /* indigo */
+      --brandB: #764ba2; /* purple */
+      --brand: linear-gradient(135deg,var(--brandA),var(--brandB));
+      --ring: rgba(102,126,234,.35);
+      --card: #121327;
+      --cardBorder: #20233b;
+      --successBg:#0f2a18; --success:#7ff2b2; --dangerBg:#2a1414; --danger:#ff9c9c;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box} html,body{margin:0;height:100%}
+    body{
+      font-family: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(118,75,162,.25), transparent 60%),
+                  radial-gradient(1000px 700px at 110% 10%, rgba(102,126,234,.18), transparent 60%),
+                  linear-gradient(180deg,#0b0b12 0%, #0b0b12 30%, #0c0c18 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container{max-width:1120px;margin-inline:auto;padding:28px}
+
+    /* header */
+    .site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo{width:36px;height:36px;border-radius:10px;background:var(--brand);box-shadow:0 6px 24px rgba(118,75,162,.45)}
+    .brand span{font-size:1.05rem}
+    .ghost-btn{color:var(--text);padding:10px 14px;border:1px solid #2a2d48;border-radius:999px;background:transparent;backdrop-filter: blur(6px);cursor:pointer}
+
+    /* hero */
+    .hero{margin-top:8px;border:1px solid var(--cardBorder);background:linear-gradient(180deg,rgba(17,18,40,.85),rgba(15,16,36,.85));border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:48px;align-items:center}
+    @media (max-width:1000px){.hero-inner{grid-template-columns:1fr;padding:32px}}
+
+    .badge{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;color:#f0f3ff;background:rgba(102,126,234,.12);border:1px solid rgba(102,126,234,.28);padding:8px 12px;border-radius:999px}
+    .h1{font-size:clamp(2rem,3vw+1rem,3.2rem);line-height:1.1;margin:14px 0 10px;font-weight:850}
+    .sub{color:var(--muted);font-size:1.05rem;margin-bottom:22px}
+    .cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .btn{appearance:none;border:0;padding:14px 20px;border-radius:12px;background:var(--brand);color:white;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(102,126,234,.35);transition:transform .12s ease,box-shadow .2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px rgba(118,75,162,.4)}
+    .meta{color:#cdd3df;font-size:.9rem}
+
+    .panel{background:var(--card);border:1px solid var(--cardBorder);border-radius:var(--radius);padding:26px}
+    .panel h3{margin:0 0 12px}
+    .panel p{margin:0}
+
+    /* sections */
+    section{padding:36px 0}
+    .section-title{font-size:1.8rem;margin:0 0 12px}
+    .section-sub{color:var(--muted);margin:0 0 22px}
+
+    /* grids */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:900px){.grid-3{grid-template-columns:1fr}}
+
+    .card{background:var(--panel);border:1px solid var(--cardBorder);border-radius:16px;padding:22px}
+    .card h4{margin:0 0 10px}
+    .card ul{margin:10px 0 0;padding-left:18px;color:#cfd6e6}
+    .card li{margin:6px 0}
+
+    /* testimonials */
+    .quote{position:relative;padding:22px 22px 18px;border:1px solid var(--cardBorder);background:linear-gradient(180deg,#11122a,#0f1023);border-radius:16px}
+    .quote:before{content:'\201C';position:absolute;top:-14px;left:14px;font-size:56px;line-height:1;background:var(--brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.6}
+    .quote small{display:block;color:#a7b0c2;margin-top:10px}
+
+    /* pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:900px){.pricing{grid-template-columns:1fr}}
+    .plan{position:relative;border:1px solid var(--cardBorder);background:linear-gradient(180deg,#11122a,#0f1023);border-radius:18px;padding:22px}
+    .plan h4{margin:0 0 8px}
+    .price{font-size:2rem;font-weight:800;margin:6px 0 12px;background:var(--brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .most{position:absolute;top:14px;right:14px;background:rgba(102,126,234,.15);border:1px solid rgba(102,126,234,.35);padding:6px 10px;border-radius:999px;font-size:.8rem;color:#dbe0ff}
+    .plan ul{margin:12px 0 0;padding-left:18px;color:#cfd6e6}
+
+    /* form */
+    .cta{margin-top:8px;border:1px solid var(--cardBorder);background:linear-gradient(180deg,rgba(17,18,40,.9),rgba(15,16,36,.9));border-radius:18px;box-shadow:var(--shadow)}
+    .cta-inner{padding:30px;display:grid;grid-template-columns:1fr .9fr;gap:24px}
+    @media (max-width:1000px){.cta-inner{grid-template-columns:1fr}}
+    .fields{display:grid;grid-template-columns:1fr;gap:12px}
+    label{font-weight:600;font-size:.9rem}
+    input{width:100%;margin-top:6px;background:#0e1024;border:1px solid #2a2d48;border-radius:12px;color:#e9ecf1;padding:14px 14px;outline:none;transition:border .15s, box-shadow .15s}
+    input:focus{border-color:var(--brandA);box-shadow:0 0 0 3px var(--ring)}
+    .small{color:#9aa3b2;font-size:.9rem}
+
+    .note{margin-top:8px;color:#cbd3e6}
+
+    /* alerts */
+    .alert{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:600}
+    .alert.success{display:block;background:var(--successBg);color:var(--success);border:1px solid rgba(127,242,178,.35)}
+    .alert.error{display:block;background:var(--dangerBg);color:var(--danger);border:1px solid rgba(255,156,156,.35)}
+
+    footer{opacity:.75;margin:36px 0 14px;text-align:center;color:#a9b2c7;font-size:.9rem}
+    a{color:#c7d0ff}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand"><div class="logo"></div><span>ZenithSEO</span></div>
+      <a class="ghost-btn" href="#audit">Get Free Audit</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="badge">🔥 13.14% of searches now show AI Overviews</div>
+          <h1 class="h1">Your Competitors Are Stealing Your AI Search Traffic</h1>
+          <p class="sub">You rank #1 in Google, but you're invisible in AI Overviews. We fix that in 30 days or your money back.</p>
+          <div class="cta-row">
+            <a href="#audit" class="btn">Get My Free AI Audit →</a>
+            <span class="meta">No contracts. Cancel anytime.</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Why this matters</h3>
+          <p>AI-generated answers now appear above traditional rankings, siphoning 30–50% of high‑intent clicks. Brands featured in AI Overviews win trust and traffic first.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section>
+      <h2 class="section-title">The $50,000 Problem No One's Talking About</h2>
+      <p class="section-sub">What’s quietly draining your best leads.</p>
+      <div class="grid-3">
+        <div class="card"><h4>AI answers outrank SEO</h4><ul><li>Google now shows AI‑generated answers above classic results.</li><li>Traditional #1 rankings no longer guarantee visibility.</li></ul></div>
+        <div class="card"><h4>Competitors beat you</h4><ul><li>Your competitors appear in AI Overviews.</li><li>Your brand doesn’t — so they collect the clicks.</li></ul></div>
+        <div class="card"><h4>Lost revenue</h4><ul><li>30–50% of your best traffic is slipping away.</li><li>It’s invisible in most reports — until you audit it.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- SOLUTION / FEATURES -->
+    <section>
+      <h2 class="section-title">AI Overview Optimization That Actually Works</h2>
+      <p class="section-sub">Audit → Strategy → Guaranteed outcomes.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4>AI Visibility Audit</h4>
+          <ul>
+            <li>Find every query where you’re missing</li>
+            <li>See exactly which competitors are winning</li>
+            <li>Get your optimization roadmap</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Strategic Optimization</h4>
+          <ul>
+            <li>Proprietary AI‑first content optimization</li>
+            <li>Schema markup for AI recognition</li>
+            <li>Featured snippet optimization</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Guaranteed Results</h4>
+          <ul>
+            <li>Average 47% traffic increase in 30 days</li>
+            <li>Weekly visibility reports</li>
+            <li>Cancel anytime, no contracts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section>
+      <h2 class="section-title">Real Results From Real Clients</h2>
+      <div class="grid-3">
+        <div class="quote">“67% traffic increase in 6 weeks. This is the future of SEO.” <small>— Sarah Chen, TechStartup.io</small></div>
+        <div class="quote">“We went from 0 to 23 AI Overview features. Game‑changing.” <small>— Michael Torres, ShopDirect</small></div>
+        <div class="quote">“Finally someone who gets AI search. Worth every penny.” <small>— Jessica Park, B2BLeads.com</small></div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h4>Starter</h4>
+          <div class="price">$497/mo</div>
+          <ul>
+            <li>10 AI Overview optimizations</li>
+            <li>Monthly report</li>
+            <li>Email support</li>
+          </ul>
+          <p class="note center" style="margin-top:14px"><a class="btn" href="#audit">Get Free Audit</a></p>
+        </div>
+        <div class="plan">
+          <div class="most">MOST POPULAR</div>
+          <h4>Growth</h4>
+          <div class="price">$997/mo</div>
+          <ul>
+            <li>25 AI Overview optimizations</li>
+            <li>Weekly reports</li>
+            <li>ChatGPT + Perplexity optimization</li>
+            <li>Priority support</li>
+          </ul>
+          <p class="note center" style="margin-top:14px"><a class="btn" href="#audit">Get Free Audit</a></p>
+        </div>
+        <div class="plan">
+          <h4>Enterprise</h4>
+          <div class="price">$2,997/mo</div>
+          <ul>
+            <li>Unlimited optimizations</li>
+            <li>Daily monitoring</li>
+            <li>White‑label option</li>
+            <li>Dedicated manager</li>
+          </ul>
+          <p class="note center" style="margin-top:14px"><a class="btn" href="#audit">Get Free Audit</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / FORM -->
+    <section id="audit" class="cta">
+      <div class="cta-inner">
+        <div>
+          <h2 class="section-title">Get Your Free AI Visibility Audit</h2>
+          <p class="section-sub">See exactly where you're losing traffic to AI (30‑second form).</p>
+          <p class="small">Limited to 20 clients. Currently accepting 3 more for August.</p>
+        </div>
+        <form id="auditForm" class="fields" autocomplete="on">
+          <div>
+            <label>Business Email
+              <input type="email" name="email" id="email" placeholder="you@company.com" required />
+            </label>
+          </div>
+          <div>
+            <label>Website URL
+              <input type="url" name="url" id="url" placeholder="https://example.com" required />
+            </label>
+          </div>
+          <div>
+            <label>Your Main Keyword
+              <input type="text" name="keyword" id="keyword" placeholder="e.g., ai overview optimization" required />
+            </label>
+          </div>
+          <button class="btn" id="submitBtn" type="submit">Analyze My AI Visibility →</button>
+          <div id="ok" class="alert success">Thanks! We received your request — check your email shortly.</div>
+          <div id="err" class="alert error">Hmm, something went wrong. Please try again or email hello@zenithseo.com</div>
+        </form>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> ZenithSEO — AI Overview Optimization</footer>
+  </div>
+
+  <script>
+    // Smooth anchor scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id=a.getAttribute('href');
+        if(id && id.length>1){
+          const el=document.querySelector(id);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+        }
+      })
+    })
+
+    // Form submit → webhook (JSON)
+    const form = document.getElementById('auditForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const ok = document.getElementById('ok');
+    const err = document.getElementById('err');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault(); ok.style.display='none'; err.style.display='none';
+      submitBtn.disabled=true; submitBtn.textContent='Analyzing…';
+
+      const payload = {
+        email: document.getElementById('email').value.trim(),
+        url: document.getElementById('url').value.trim(),
+        keyword: document.getElementById('keyword').value.trim(),
+        source: 'zenithseo-landing'
+      };
+
+      try{
+        // Basic front-end validations
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) throw new Error('Invalid email');
+        if(!/^https?:\/\//i.test(payload.url)) throw new Error('URL must start with http(s)://');
+
+        const res = await fetch('https://zenithseo-backend.vercel.app/api?action=audit',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          mode:'cors',
+          body: JSON.stringify(payload)
+        });
+
+        if(!res.ok){ throw new Error('Request failed'); }
+        ok.style.display='block';
+        form.reset();
+      }catch(e){
+        console.error(e);
+        err.style.display='block';
+      }finally{
+        submitBtn.disabled=false; submitBtn.textContent='Analyze My AI Visibility →';
+        document.getElementById('audit').scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
