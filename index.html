@@ -105,6 +105,20 @@
     .alert.success{display:block;background:var(--successBg);color:var(--success);border:1px solid rgba(127,242,178,.35)}
     .alert.error{display:block;background:var(--dangerBg);color:var(--danger);border:1px solid rgba(255,156,156,.35)}
 
+    /* audit results */
+    .audit-results{display:none;margin-top:20px;padding:20px;background:var(--panel);border:1px solid var(--cardBorder);border-radius:16px}
+    .audit-results h3{margin:0 0 15px;color:var(--text)}
+    .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px}
+    .score-item{text-align:center;padding:12px;background:var(--card);border:1px solid var(--cardBorder);border-radius:12px}
+    .score-value{font-size:1.8rem;font-weight:700;background:var(--brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .score-label{font-size:0.85rem;color:var(--muted);margin-top:4px}
+    .issues-list{margin-top:15px}
+    .issue-item{padding:10px;margin-bottom:8px;background:var(--card);border:1px solid var(--cardBorder);border-radius:10px}
+    .issue-severity{display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:600;margin-right:8px}
+    .severity-high{background:var(--dangerBg);color:var(--danger)}
+    .severity-medium{background:#2a2414;color:#ffc947}
+    .severity-low{background:#142a1f;color:#47ff94}
+
     footer{opacity:.75;margin:36px 0 14px;text-align:center;color:#a9b2c7;font-size:.9rem}
     a{color:#c7d0ff}
     .center{text-align:center}
@@ -139,11 +153,11 @@
     <!-- PROBLEM -->
     <section>
       <h2 class="section-title">The $50,000 Problem No One's Talking About</h2>
-      <p class="section-sub">What’s quietly draining your best leads.</p>
+      <p class="section-sub">What's quietly draining your best leads.</p>
       <div class="grid-3">
         <div class="card"><h4>AI answers outrank SEO</h4><ul><li>Google now shows AI‑generated answers above classic results.</li><li>Traditional #1 rankings no longer guarantee visibility.</li></ul></div>
-        <div class="card"><h4>Competitors beat you</h4><ul><li>Your competitors appear in AI Overviews.</li><li>Your brand doesn’t — so they collect the clicks.</li></ul></div>
-        <div class="card"><h4>Lost revenue</h4><ul><li>30–50% of your best traffic is slipping away.</li><li>It’s invisible in most reports — until you audit it.</li></ul></div>
+        <div class="card"><h4>Competitors beat you</h4><ul><li>Your competitors appear in AI Overviews.</li><li>Your brand doesn't — so they collect the clicks.</li></ul></div>
+        <div class="card"><h4>Lost revenue</h4><ul><li>30–50% of your best traffic is slipping away.</li><li>It's invisible in most reports — until you audit it.</li></ul></div>
       </div>
     </section>
 
@@ -155,7 +169,7 @@
         <div class="card">
           <h4>AI Visibility Audit</h4>
           <ul>
-            <li>Find every query where you’re missing</li>
+            <li>Find every query where you're missing</li>
             <li>See exactly which competitors are winning</li>
             <li>Get your optimization roadmap</li>
           </ul>
@@ -183,9 +197,9 @@
     <section>
       <h2 class="section-title">Real Results From Real Clients</h2>
       <div class="grid-3">
-        <div class="quote">“67% traffic increase in 6 weeks. This is the future of SEO.” <small>— Sarah Chen, TechStartup.io</small></div>
-        <div class="quote">“We went from 0 to 23 AI Overview features. Game‑changing.” <small>— Michael Torres, ShopDirect</small></div>
-        <div class="quote">“Finally someone who gets AI search. Worth every penny.” <small>— Jessica Park, B2BLeads.com</small></div>
+        <div class="quote">"67% traffic increase in 6 weeks. This is the future of SEO." <small>— Sarah Chen, TechStartup.io</small></div>
+        <div class="quote">"We went from 0 to 23 AI Overview features. Game‑changing." <small>— Michael Torres, ShopDirect</small></div>
+        <div class="quote">"Finally someone who gets AI search. Worth every penny." <small>— Jessica Park, B2BLeads.com</small></div>
       </div>
     </section>
 
@@ -256,6 +270,13 @@
           <button class="btn" id="submitBtn" type="submit">Analyze My AI Visibility →</button>
           <div id="ok" class="alert success">Thanks! We received your request — check your email shortly.</div>
           <div id="err" class="alert error">Hmm, something went wrong. Please try again or email hello@zenithseo.com</div>
+          
+          <!-- Audit Results Section -->
+          <div id="auditResults" class="audit-results">
+            <h3>AI Visibility Audit Results</h3>
+            <div class="score-grid" id="scoreGrid"></div>
+            <div class="issues-list" id="issuesList"></div>
+          </div>
         </form>
       </div>
     </section>
@@ -275,46 +296,130 @@
       })
     })
 
-    // Form submit → webhook (JSON)
+    // Form submit → backend API
     const form = document.getElementById('auditForm');
     const submitBtn = document.getElementById('submitBtn');
     const ok = document.getElementById('ok');
     const err = document.getElementById('err');
+    const auditResults = document.getElementById('auditResults');
 
     form.addEventListener('submit', async (e)=>{
-      e.preventDefault(); ok.style.display='none'; err.style.display='none';
-      submitBtn.disabled=true; submitBtn.textContent='Analyzing…';
+      e.preventDefault(); 
+      ok.style.display='none'; 
+      err.style.display='none';
+      auditResults.style.display='none';
+      submitBtn.disabled=true; 
+      submitBtn.textContent='Analyzing…';
 
-      const payload = {
-        email: document.getElementById('email').value.trim(),
-        url: document.getElementById('url').value.trim(),
-        keyword: document.getElementById('keyword').value.trim(),
-        source: 'zenithseo-landing'
-      };
+      const websiteUrl = document.getElementById('url').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const keyword = document.getElementById('keyword').value.trim();
 
       try{
         // Basic front-end validations
-        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) throw new Error('Invalid email');
-        if(!/^https?:\/\//i.test(payload.url)) throw new Error('URL must start with http(s)://');
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email');
+        if(!/^https?:\/\//i.test(websiteUrl)) throw new Error('URL must start with http(s)://');
 
-        const res = await fetch('https://zenithseo-backend.vercel.app/api?action=audit',{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          mode:'cors',
-          body: JSON.stringify(payload)
+        // Call the audit endpoint with URL as query parameter
+        const auditResponse = await fetch(`https://zenithseo-backend.vercel.app/api?action=audit&url=${encodeURIComponent(websiteUrl)}`,{
+          method:'GET',
+          headers:{'Accept':'application/json'},
+          mode:'cors'
         });
 
-        if(!res.ok){ throw new Error('Request failed'); }
-        ok.style.display='block';
-        form.reset();
+        if(!auditResponse.ok){ 
+          throw new Error('Audit request failed'); 
+        }
+        
+        const auditData = await auditResponse.json();
+        
+        // Display audit results
+        if(auditData.status === 'success' && auditData.scores) {
+          displayAuditResults(auditData);
+          ok.style.display='block';
+          ok.textContent = 'Analysis complete! See your AI visibility scores below. We\'ll also email you a detailed report.';
+          
+          // Also send the subscription/lead data (optional - for collecting leads)
+          try {
+            await fetch('https://zenithseo-backend.vercel.app/api?action=subscribe',{
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              mode:'cors',
+              body: JSON.stringify({
+                email: email,
+                url: websiteUrl,
+                keyword: keyword,
+                plan: 'audit-request'
+              })
+            });
+          } catch(subError) {
+            // Silently fail subscription - audit still succeeded
+            console.log('Lead capture failed but audit succeeded');
+          }
+        } else {
+          throw new Error('Invalid audit response');
+        }
+        
       }catch(e){
-        console.error(e);
+        console.error('Error:', e);
         err.style.display='block';
+        err.textContent = 'Unable to complete the audit. Please try again or email hello@zenithseo.com';
       }finally{
-        submitBtn.disabled=false; submitBtn.textContent='Analyze My AI Visibility →';
+        submitBtn.disabled=false; 
+        submitBtn.textContent='Analyze My AI Visibility →';
         document.getElementById('audit').scrollIntoView({behavior:'smooth'});
       }
     });
+
+    // Function to display audit results
+    function displayAuditResults(data) {
+      auditResults.style.display = 'block';
+      
+      // Display scores
+      const scoreGrid = document.getElementById('scoreGrid');
+      scoreGrid.innerHTML = '';
+      
+      if(data.scores) {
+        Object.entries(data.scores).forEach(([key, value]) => {
+          const scoreItem = document.createElement('div');
+          scoreItem.className = 'score-item';
+          scoreItem.innerHTML = `
+            <div class="score-value">${value}%</div>
+            <div class="score-label">${key.charAt(0).toUpperCase() + key.slice(1)}</div>
+          `;
+          scoreGrid.appendChild(scoreItem);
+        });
+      }
+      
+      // Display issues
+      const issuesList = document.getElementById('issuesList');
+      issuesList.innerHTML = '<h4 style="margin-top:0">Key Issues Found:</h4>';
+      
+      if(data.issues && data.issues.length > 0) {
+        data.issues.forEach(issue => {
+          const issueItem = document.createElement('div');
+          issueItem.className = 'issue-item';
+          const severityClass = `severity-${issue.severity}`;
+          issueItem.innerHTML = `
+            <span class="issue-severity ${severityClass}">${issue.severity.toUpperCase()}</span>
+            <strong>${issue.title}</strong>
+            <p style="margin:5px 0 0;font-size:0.9rem;color:var(--muted)">${issue.description}</p>
+          `;
+          issuesList.appendChild(issueItem);
+        });
+      }
+      
+      // Add recommendations if available
+      if(data.recommendations && data.recommendations.length > 0) {
+        const recsDiv = document.createElement('div');
+        recsDiv.innerHTML = '<h4 style="margin-top:20px">Recommendations:</h4><ul style="color:var(--muted)">';
+        data.recommendations.forEach(rec => {
+          recsDiv.innerHTML += `<li>${rec}</li>`;
+        });
+        recsDiv.innerHTML += '</ul>';
+        issuesList.appendChild(recsDiv);
+      }
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
